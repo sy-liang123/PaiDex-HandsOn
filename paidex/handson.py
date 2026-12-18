@@ -11,7 +11,7 @@ from .scores import public_seed
 
 REVISION = "7d1d93fdc201f7aab8eb40d81e2667b43b00651b"
 IDENTITY = {
-    "model": "PaiDexing",
+    "model": "Paidex",
     "checkpoint": "checkpoint-0065000",
     "step": 65000,
     "action_dim": 52,

@@ -7,9 +7,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from paidexing import evaluate as run
-from paidexing.handson import IDENTITY, Episode, command, endpoint
-from paidexing.scores import plan, public_seed, summarize
+from paidex import evaluate as run
+from paidex.handson import IDENTITY, Episode, command, endpoint
+from paidex.scores import plan, public_seed, summarize
 
 TASK = "t03_cover_box"
 
@@ -118,7 +118,7 @@ def test_resume_and_resets(tmp_path, monkeypatch):
     assert r["complete"] and r["successes"] == 0 and r["issues"][0]["status"] == "reset_rejected"
     monkeypatch.setattr(run, "launch_one", lambda *a: pytest.fail("Repeated finished episode"))
     run.run_task(
-        SimpleNamespace(limit=1, output=tmp_path, retry_errors=True), "0", TASK, [0, 1], None, None
+        SimpleNamespace(limit=1, output=tmp_path), "0", TASK, [0, 1], None, None
     )
     run.save(tmp_path / "run.json", dict(mode="fixed", limit=1, tasks=[TASK]))
     assert not run.report_run(tmp_path)["complete"]
@@ -127,3 +127,14 @@ def test_resume_and_resets(tmp_path, monkeypatch):
     (ep / "policy_000/wrist_left.mp4").unlink()
     with pytest.raises(OSError):
         run.check_episode(ep.parent, TASK, 1)
+
+
+def test_error_never_creates_another_attempt(tmp_path, monkeypatch):
+    base = tmp_path / "trials" / TASK / "000"
+    (base / "attempt_0000").mkdir(parents=True)
+    monkeypatch.setattr(run, "launch_one", lambda *a: pytest.fail("Duplicate attempt"))
+    run.run_task(SimpleNamespace(limit=1, output=tmp_path), "0", TASK, [0], None, None)
+    assert run.existing(base, TASK, 0) == ("error", None)
+    (base / "attempt_0001").mkdir()
+    with pytest.raises(ValueError, match="single attempt"):
+        run.existing(base, TASK, 0)

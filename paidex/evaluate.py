@@ -93,17 +93,16 @@ def check_episode(folder, t, c):
 
 
 def existing(base, t, c):
-    # Keep all attempts, never replace a finished outcome on resume.
-    folders = sorted(base.glob("attempt_*"))
-    for f in folders:
-        status, row = check_episode(f, t, c)
-        if status != "error":
-            return status, row
-    return ("error" if folders else "pending"), None
+    folders = list(base.glob("attempt_*"))
+    if not folders:
+        return "pending", None
+    if len(folders) != 1:
+        raise ValueError(f"Expected a single attempt in {base}")
+    return check_episode(folders[0], t, c)
 
 
 def launch_one(args, gpu, t, c, base, batcher, nominal):
-    folder = base / f"attempt_{len(list(base.glob('attempt_*'))):04d}"
+    folder = base / "attempt_0000"
     folder.mkdir(parents=True)
     save(folder / "metadata.json", IDENTITY)
     episode = Episode(t, folder / "episode", nominal)
@@ -139,7 +138,7 @@ def run_task(args, gpu, t, candidates, batcher, nominal):
         base = args.output / "trials" / t / f"{c:03d}"
         try:
             status, row = existing(base, t, c)
-            if status == "pending" or (status == "error" and args.retry_errors):
+            if status == "pending":
                 status, row = launch_one(args, gpu, t, c, base, batcher, nominal)
                 print(gpu, t, c, status, row["success"] if row else "-", flush=True)
             if status == "scored":
@@ -147,7 +146,7 @@ def run_task(args, gpu, t, candidates, batcher, nominal):
                 if accepted == args.limit:
                     return
             elif status == "error":
-                print(f"Blocked {base}. Review logs before --retry-errors.", file=sys.stderr)
+                print(f"Blocked {base}. Inspect the existing logs.", file=sys.stderr)
                 return
         except Exception as exc:
             print(f"Blocked {base}: {exc}", file=sys.stderr, flush=True)
@@ -294,7 +293,6 @@ def parser():
         cmd.add_argument("--task", choices=TASKS)
         cmd.add_argument("--limit", type=int, default=100, help="Episodes per task, 1 to 100")
         cmd.add_argument("--timeout", type=int, default=14400, help="Seconds per episode")
-        cmd.add_argument("--retry-errors", action="store_true")
     return p
 
 

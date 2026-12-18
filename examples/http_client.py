@@ -16,7 +16,7 @@ opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 url = f"http://127.0.0.1:{args.port}"
 with opener.open(url, timeout=10) as response:
     metadata = json.load(response)
-if metadata.get("model") != "PaiDexing" or metadata.get("step") != 65000:
+if metadata.get("model") != "Paidex" or metadata.get("step") != 65000:
     raise ValueError("Unexpected server")
 with opener.open(url, args.packet.read_bytes(), timeout=180) as response:
     result = json.load(response)

@@ -12,7 +12,7 @@ TASKS = json.loads(Path(__file__).with_name("tasks.json").read_text())
 
 def task_rule(task):
     if task not in TASKS:
-        raise ValueError(f"Unknown task {task!r}. See paidexing/tasks.json")
+        raise ValueError(f"Unknown task {task!r}. See paidex/tasks.json")
     return TASKS[task]
 
 

@@ -34,7 +34,7 @@ def read_config(checkpoint):
         any(m.get(k) != v for k, v in expected.items())
         or config["data"].get("representation") != REP
     ):
-        raise ValueError("Expected the PaiDexing HandsOn 65k policy checkpoint")
+        raise ValueError("Expected the Paidex HandsOn 65k policy checkpoint")
     if not all(
         m["joint58_rvq"].get(k)
         for k in ("continuous_prefix_only", "vlm_state_token", "parallel_hands")

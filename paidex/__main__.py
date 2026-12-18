@@ -7,7 +7,7 @@ from .checkpoint import CHECKPOINT, download, verify
 
 
 def main():
-    parser = argparse.ArgumentParser(description="PaiDexing 65k HandsOn inference")
+    parser = argparse.ArgumentParser(description="Paidex 65k HandsOn inference")
     sub = parser.add_subparsers(dest="command", required=True)
     fetch = sub.add_parser("download")
     fetch.add_argument("--root", type=Path, default=Path("assets"))

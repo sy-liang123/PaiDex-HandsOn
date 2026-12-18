@@ -99,7 +99,7 @@ def make_endpoint(batcher, port, identity, episode=None):
             self.reply(
                 200,
                 {
-                    "model": "PaiDexing",
+                    "model": "Paidex",
                     "checkpoint": identity,
                     "step": 65000,
                     "action_dim": 52,

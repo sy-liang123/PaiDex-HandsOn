@@ -8,10 +8,10 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from paidexing.adapter import TASKS, EpisodeAdapter, read_camera
-from paidexing.geometry import decode, encode, restore_chunk, transform58
-from paidexing.policy import prepare
-from paidexing.server import make_server, unpack
+from paidex.adapter import TASKS, EpisodeAdapter, read_camera
+from paidex.geometry import decode, encode, restore_chunk, transform58
+from paidex.policy import prepare
+from paidex.server import make_server, unpack
 
 
 def packet():

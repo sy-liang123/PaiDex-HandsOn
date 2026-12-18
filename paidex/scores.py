@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 TASKS = sorted(json.loads((ROOT / "tasks.json").read_text()))
-REFERENCE = "HandsOn_eval_v1/PaiDexing_65k/results.jsonl"
-REFERENCE_DIGEST = "8e646c253c484c1de3c51c2b886eadda04ea35fca9c91fbb82d3f7dc3577a26c"
+REFERENCE = "HandsOn_eval_v1/Paidex_65k/results.jsonl"
+REFERENCE_DIGEST = "0edeb4c278fd56c16aed47490f595d0cfc9532fc2d737077195558dc7a050c49"
 PLAN_DIGEST = "2029ade31d68424220ff639f94f6faaddd123932711f34861d7fb7e4769feeb6"
 
 
@@ -92,7 +92,7 @@ def reference(path):
         if r["status"] == "reset_rejected":
             rejected += 1
         elif (
-            r["status"] == "scored" and r["model"] == "PaiDexing" and r["checkpoint_step"] == 65000
+            r["status"] == "scored" and r["model"] == "Paidex" and r["checkpoint_step"] == 65000
         ):
             rows.append(r)
         else:

@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "paidexing"
+name = "paidex"
 version = "0.1.0"
-description = "PaiDexing 65k continuous EEF52 inference for HandsOn"
+description = "Paidex 65k continuous EEF52 inference for HandsOn"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
@@ -26,13 +26,13 @@ cuda = ["flash-linear-attention==0.5.2", "fla-core==0.5.2", "einops==0.8.1"]
 test = ["pytest>=8", "ruff>=0.11"]
 
 [project.scripts]
-paidexing = "paidexing.__main__:main"
+paidex = "paidex.__main__:main"
 
 [tool.setuptools]
-packages = ["paidexing"]
+packages = ["paidex"]
 
 [tool.setuptools.package-data]
-paidexing = ["tasks.json", "seeds.csv"]
+paidex = ["tasks.json", "seeds.csv"]
 
 [tool.ruff]
 line-length = 100
