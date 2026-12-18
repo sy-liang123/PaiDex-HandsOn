@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paidexing"
+version = "0.1.0"
+description = "PaiDexing 65k continuous EEF52 inference for HandsOn"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch==2.8.0",
+  "torchvision==0.23.0",
+  "transformers==5.18.0",
+  "accelerate==1.8.1",
+  "numpy==2.3.2",
+  "scipy==1.15.3",
+  "pillow==11.0.0",
+  "pyyaml==6.0.2",
+  "huggingface-hub==1.33.0",
+  "tokenizers==0.23.2",
+]
+
+[project.optional-dependencies]
+cuda = ["flash-linear-attention==0.5.2", "fla-core==0.5.2", "einops==0.8.1"]
+test = ["pytest>=8", "ruff>=0.11"]
+
+[project.scripts]
+paidexing = "paidexing.__main__:main"
+
+[tool.setuptools]
+packages = ["paidexing"]
+
+[tool.setuptools.package-data]
+paidexing = ["tasks.json", "seeds.csv"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

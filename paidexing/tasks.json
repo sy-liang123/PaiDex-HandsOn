@@ -1,0 +1,276 @@
+{
+  "t03_cover_box": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t04_cover_pitcher": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t05_fill_cup": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t06_fit_device_cover": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t09_insert_peg": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t10_lift_carton": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t12_load_and_start_microwave": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t13_load_cans": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t14_move_and_click_mouse": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t15_open_drawers": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t16_open_laptop": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t17_open_latched_door": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t18_open_micropipette_box": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t19_orient_cup_upright": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t20_pass_and_orient_pen": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t21_pass_block": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t22_pass_screwdriver": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t23_photograph_logo": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t24_place_ball_in_bowl": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t25_place_cup_on_plate": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t26_place_fruit_in_bucket": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t27_place_largest_fitting_ball": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t28_place_tableware": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t29_place_wine_glass": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t30_pour_seasonings": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t31_prepare_coffee": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t32_press_soap_pump": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t33_reposition_marker_grasp": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t34_roll_ball_through_gate": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t35_rotate_propeller": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t37_scrub_bottle": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t40_slide_knife_blade": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t41_sort_nested_cups": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t42_sort_objects": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t43_squeeze_scissors": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t44_stack_blocks": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t45_stir_pot": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t46_store_charger": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t47_trigger_drill_on_block": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  },
+  "t49_unfold_ruler": {
+    "active_sides": [
+      "left",
+      "right"
+    ],
+    "hold_left_wrist": false
+  },
+  "t50_water_plant": {
+    "active_sides": [
+      "right"
+    ],
+    "hold_left_wrist": true
+  }
+}
